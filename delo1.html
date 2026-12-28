@@ -1,0 +1,549 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body><title>Халид и Хава</title>
+<meta name="claude:search" content="Детективная игра на русском языке для детей около 11 лет с яркими иллюстрациями. Дело о пропавшей книге в школьной библиотеке: пять заданий-улик (показания, шифр, поиск отличий, кодовый замок, финальный выбор), подсказки напарника и значок детектива. Для девочки оформление розовое, для мальчика глубокого синего цвета.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;600;800;900&display=swap">
+<style>
+/* Layout: яркая картотека в цветах иллюстраций. Золотые рамки, плашки-таблички, небо в фоне.
+   Тема меняется по выбору напарника: синяя для Халида, розовая для Хавы. */
+:root{
+  color-scheme:light;
+  --f-display:'Lora',Georgia,'Times New Roman',serif;
+  --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#CFE2F6; --bg-grad:linear-gradient(180deg,#A9CDF3 0%,#E6EFFB 38%,#FBE4EC 100%);
+  --paper:#FFFBF0; --soft:#EEF4FC; --ink:#17304F; --muted:#56698A;
+  --line:#E6D1A0; --gold:#D4A23A; --gold-d:#A9791F;
+  --plate:#1F5C8E; --plate-d:#164672; --plate-ink:#FFF4D6;
+  --accent:#1F5C8E; --accent-d:#164672; --accent-ink:#FFFFFF; --tab:#DCE8F8;
+  --stamp:#C4501F; --ok:#1F7F4B; --ok-bg:#E6F5EC; --bad:#B8342A; --bad-bg:#FCEAE7; --sun:#E8B63F; --sun-bg:#FFF4D6;
+}
+:root[data-hero="khalid"]{
+  --bg:#B9D3F3; --bg-grad:linear-gradient(180deg,#8DB9EF 0%,#C9DDF7 42%,#EAF1FB 100%);
+  --soft:#E9F1FC; --ink:#10294A; --muted:#4D6486;
+  --plate:#1E4F82; --plate-d:#143A66; --accent:#1E5C98; --accent-d:#154677; --tab:#D3E3F8;
+}
+:root[data-hero="hava"]{
+  --bg:#F6D3E0; --bg-grad:linear-gradient(180deg,#F6B8CF 0%,#FBDCE7 42%,#FBEFF4 100%);
+  --soft:#FDEEF3; --ink:#3B1D33; --muted:#7A5470; --line:#EBCB8E;
+  --plate:#C94B74; --plate-d:#A5365B; --accent:#C23F69; --accent-d:#A22F56; --tab:#FAD3E0;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;
+  color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;position:relative;
+  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M30 20l2.2 4.8 5.2.6-3.9 3.5 1.1 5.2L30 31.6l-4.6 2.5 1.1-5.2-3.9-3.5 5.2-.6z' fill='%23D4A23A' opacity='.55'/%3E%3Cpath d='M104 92l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.8-3.3 1.8.8-3.7-2.8-2.5 3.7-.4z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E");
+}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-size:16px;font-weight:700;color:var(--plate-ink);background:linear-gradient(180deg,var(--plate),var(--plate-d));border:2px solid var(--gold);border-radius:12px;padding:6px 16px;box-shadow:0 3px 0 var(--gold-d)}
+.brand small{display:block;font-family:var(--f-body);font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-top:1px}
+.score{font-weight:900;font-size:15px;border:2px solid var(--gold);border-radius:999px;padding:4px 14px;background:var(--paper);color:var(--ink)}
+.snd{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.snd:hover{border-color:var(--gold)}
+
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tab{background:rgba(255,255,255,.7);border:2px solid var(--line);border-radius:999px;padding:4px 2px;text-align:center;font-weight:800;font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab.on{background:var(--plate);border-color:var(--gold);color:var(--plate-ink)}
+.tab.ok{color:var(--ok);background:var(--ok-bg)}
+
+.card{background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:20px;min-width:0;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--line),0 12px 26px -14px rgba(16,41,74,.45)}
+.card.file{display:flex;flex-direction:column;gap:16px}
+.label{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.poster{margin:0;border:3px solid var(--gold);border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 14px 30px -14px rgba(16,41,74,.55)}
+.poster img{display:block;width:100%;height:auto}
+.stamp{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;padding:3px 9px;transform:rotate(-3deg);text-transform:uppercase}
+.story{max-width:62ch}
+
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{display:flex;flex-direction:column;gap:8px;text-align:center;background:var(--paper);border:3px solid var(--gold);border-radius:18px;padding:8px 8px 14px;min-width:0;box-shadow:0 4px 0 var(--gold-d)}
+.pcard img{display:block;width:100%;height:auto;border-radius:12px}
+.pcard b{font-family:var(--f-display);font-size:20px}
+.pcard span{font-size:14px;color:var(--muted);line-height:1.3}
+.pcard.k:hover{background:#E4EEFB}
+.pcard.h:hover{background:#FDE7EF}
+.pcard:hover{transform:translateY(-3px)}
+.pcard .go{display:inline-block;margin-top:2px;font-weight:900;border-radius:999px;padding:8px 18px;color:#fff;align-self:center}
+.pcard.k .go{background:linear-gradient(180deg,#2A6BAA,#164A7C)}
+.pcard.h .go{background:linear-gradient(180deg,#DB5A82,#B63E65)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-d));border:2px solid var(--gold);border-radius:12px;padding:11px 22px;font-weight:900;font-size:16px;min-height:46px;box-shadow:0 3px 0 var(--gold-d)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{box-shadow:none}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.ava{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:var(--soft);box-shadow:0 3px 8px rgba(16,41,74,.3)}
+.ava img{display:block;width:100%;height:100%;object-fit:cover}
+.say{display:flex;gap:12px;align-items:flex-start}
+.bubble{background:var(--soft);border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 14px;min-width:0}
+.bubble b{font-family:var(--f-display);font-size:14px;display:block;margin-bottom:2px;color:var(--plate)}
+.portrait{display:block;width:min(260px,100%);height:auto;border:3px solid var(--gold);border-radius:18px;box-shadow:0 10px 22px -12px rgba(16,41,74,.55)}
+
+.task h2{font-size:clamp(17px,4.4vw,22px);color:var(--plate-ink);background:linear-gradient(180deg,var(--plate),var(--plate-d));border:2px solid var(--gold);border-radius:14px;padding:10px 18px;text-align:center;box-shadow:0 3px 0 var(--gold-d)}
+.task h2::before,.task h2::after{content:"\2726";color:var(--sun);margin:0 10px;font-size:.8em}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery img{display:block;width:100%;height:auto;border:2px solid var(--gold);border-radius:12px}
+.lines{display:flex;flex-direction:column;gap:8px}
+.line{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;min-width:0}
+.line .txt{min-width:0}
+.line.plain{padding:12px 14px}
+.line em{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.line:hover{border-color:var(--gold)}
+.line.sel{border-color:var(--accent);background:var(--paper);box-shadow:inset 5px 0 0 var(--accent)}
+
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.numcell{display:flex;flex-direction:column;align-items:center;gap:4px}
+.num{font-family:var(--f-display);font-size:22px;min-width:52px;text-align:center;padding:10px 6px;border:2px dashed var(--stamp);border-radius:10px;color:var(--stamp);background:var(--sun-bg)}
+.slot{font-family:var(--f-display);font-size:22px;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--gold);color:var(--accent)}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
+.alpha div{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 0;text-align:center;background:var(--soft);font-weight:800}
+.alpha b{display:block;font-size:16px;font-family:var(--f-display)}
+.alpha i{font-style:normal;color:var(--muted);font-size:11px}
+input[type=text]{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:2px solid var(--gold);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;max-width:340px}
+
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scene{min-width:0}
+.scene svg{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:14px;background:#cfe0e3}
+.scene.right svg{cursor:crosshair;border-color:var(--gold)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);background:var(--paper)}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+
+.lock{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dig{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dig button{width:56px;height:36px;border:2px solid var(--line);border-radius:10px;background:var(--soft);font-size:18px;line-height:1}
+.dig button:hover{border-color:var(--gold)}
+.dig output{font-family:var(--f-display);font-size:34px;width:56px;text-align:center;padding:8px 0;border:3px solid var(--gold);border-radius:12px;background:var(--paper);color:var(--plate)}
+.clues{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.clues li{display:flex;gap:10px;align-items:baseline}
+.clues b{color:var(--stamp);flex:none;width:2.4em;font-weight:900}
+
+.msg{border-radius:14px;padding:12px 14px;font-weight:700;border:2px solid}
+.msg.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.msg.bad{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.hintbox{border-left:5px solid var(--sun);padding:8px 14px;background:var(--sun-bg);border-radius:0 12px 12px 0}
+
+details.notes{border:2px solid var(--gold);border-radius:16px;background:var(--paper);padding:0 16px}
+details.notes summary{cursor:pointer;padding:12px 0;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--plate)}
+details.notes ul{margin:0 0 14px;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+
+.end{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.endtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.badge{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.badge svg{width:132px;height:132px;flex:none}
+.big{font-family:var(--f-display);font-size:clamp(26px,7vw,40px);color:var(--plate)}
+
+.numcell,.slot{font-variant-numeric:lining-nums}
+.fx{position:fixed;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:50;overflow:visible}
+.fx i{position:absolute;display:block;width:10px;height:10px;border-radius:2px}
+
+@media (max-width:560px){
+  .scenes{grid-template-columns:1fr}
+  .tab{font-size:11px;padding-inline:2px}
+  .card{padding:16px}
+  .pcard b{font-size:18px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stamp{animation:stampIn .35s ease-out both}
+  @keyframes stampIn{from{transform:rotate(-3deg) scale(1.5);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
+  .wrap.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+  .wrap.enter>*:nth-child(2){animation-delay:.06s}
+  .wrap.enter>*:nth-child(3){animation-delay:.12s}
+  .wrap.enter>*:nth-child(4){animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .say>.ava{animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .pcard{transition:transform .2s,background .2s}
+  .msg.bad{animation:shake .4s}
+  @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .msg.ok{animation:pop .4s}
+  @keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .dig output.pop{animation:pop .25s}
+  .mark-new{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .5s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .badge svg{animation:badgeIn .8s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes badgeIn{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+  .portrait{animation:pop .6s both}
+  .fx i{animation:fall 1.4s ease-out forwards}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+  .btn{transition:transform .12s,filter .12s}
+  .btn:active{transform:translateY(2px) scale(.97)}
+  .line{transition:transform .12s,border-color .12s}
+  .line:hover{transform:translateX(3px)}
+}
+.cast{display:flex;gap:8px;justify-content:center}
+.cast figure{margin:0;flex:1 1 0;min-width:0;max-width:170px;display:flex;flex-direction:column;gap:4px}
+.cast img{display:block;width:100%;height:auto;border:3px solid var(--gold);border-radius:14px;box-shadow:0 6px 14px -8px rgba(16,41,74,.6)}
+.cast figcaption{text-align:center;font-weight:800;font-size:13px;color:var(--muted)}
+.cast.five{gap:6px}.cast.five figcaption{font-size:11px}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var ALPHA='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+var STEPS=['Логика','Шифр','Внимание','Код','Финал'];
+var CIPHER=[25,10,20,1,13,12,1];
+var ANSWER='ЧИТАЛКА';
+var CODE=[3,5,4,0];
+var IMG={poster:'poster.jpg',khalid:'khalid.jpg',hava:'hava.jpg',cubik:'cubik.jpg',ninja:'ninja.jpg',pixel:'pixel.jpg'};
+var AVA={khalid:'av-khalid.jpg',hava:'av-hava.jpg',cubik:'av-cubik.jpg',ninja:'av-ninja.jpg',pixel:'av-pixel.jpg'};
+var NAMES={cubik:'Кубик',ninja:'Ниндзя-Тень',pixel:'Пиксель'};
+var S;
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fresh(partner){
+  return {screen:partner?'play':'intro',partner:partner||null,step:0,
+    scores:[0,0,0,0,0],hints:[0,0,0,0,0],wrong:[0,0,0,0,0],done:[false,false,false,false,false],hintOpen:[false,false,false,false,false],
+    sel:[],cipher:'',found:[],code:[0,0,0,0],msg:null,order:shuffle([0,1,2]),focusInput:false,newMark:-1,popDig:-1};
+}
+S=fresh();
+function best(){try{return parseInt(localStorage.getItem('hh-best'),10)||0;}catch(e){return 0;}}
+function saveBest(v){try{if(v>best())localStorage.setItem('hh-best',String(v));}catch(e){}}
+function total(){return S.scores.reduce(function(a,b){return a+b;},0);}
+function pn(){return S.partner==='khalid'?'Халид':'Хава';}
+function pnGen(){return S.partner==='khalid'?'Халида':'Хавы';}
+function ava(k,sz){return '<span class="ava" style="width:'+sz+'px;height:'+sz+'px"><img src="'+AVA[k]+'" alt="" width="'+sz+'" height="'+sz+'" decoding="async"></span>';}
+
+/* ---------- Texts ---------- */
+var SAY=[
+ {khalid:'Ассаляму алейкум! Я Халид. Давай сравним показания по порядку и найдём, где слова не сходятся.',
+  hava:'Ассаляму алейкум! Я Хава. Читай внимательно: кто-то сказал об одном и том же две разные вещи.'},
+ {khalid:'Записка из кармана Пикселя, и в ней одни числа. Похоже на номера букв в алфавите. Проверим по таблице.',
+  hava:'В кармане у Пикселя записка с числами. Если превратить их в буквы, получится место, куда он ходил.'},
+ {khalid:'Мы в читальном зале. Сравнивай картинки по зонам: окно, стена, полка, стол.',
+  hava:'Кто-то здесь что-то менял. На правой картинке найди пять мест, где всё не так, как слева.'},
+ {khalid:'Шкафчик Пикселя закрыт на замок из четырёх цифр. Все ответы уже лежат в записной книжке.',
+  hava:'Нужен код из четырёх цифр. Цифры спрятаны в наших заметках, читай подсказки по порядку.'},
+ {khalid:'Пиксель всё рассказал. Осталось решить, как с ним поступить. Подумай, что будет правильно.',
+  hava:'Книга найдена. Теперь самое трудное: поговорить с Пикселем так, чтобы он понял.'}
+];
+var HINTS=[
+ {khalid:'Проверяй показания по очереди. Пиксель не мог съесть и суп, и котлету за одну перемену.',
+  hava:'Слушай, что именно говорят. Один подозреваемый называет два разных блюда. Найди обе фразы.'},
+ {khalid:'Каждое число это номер буквы. Например, 9 это З, а 1 это А. Считай по таблице.',
+  hava:'Слово связано с местом, где ученики читают. Подставь буквы и проверь, читается ли слово.'},
+ {khalid:'Смотри зоной за зоной: сначала окно, потом стену, полку, стол.',
+  hava:'Одна улика лежит на столе: маленькая закладка с пикселями. Остальное: предметы, которые есть на обеих картинках.'},
+ {khalid:'Читай по порядку: первая цифра про подозреваемых, вторая про отличия, третья про урок, четвёртая про другие пропажи.',
+  hava:'Ноль значит «ни одной». Найди в записях, что не пропало.'},
+ {khalid:'Спроси себя: что поможет Пикселю исправить ошибку?',
+  hava:'Представь, что ты на месте Пикселя. Какой разговор помог бы тебе понять ошибку?'}
+];
+var OK=[
+ 'Верно! Сначала Пиксель говорил про суп, потом про котлету. Он что-то скрывает. В кармане у него нашлась записка.',
+ 'Читалка, то есть читальный зал! Ребята так его называют. Идём туда.',
+ 'Все пять отличий найдены. Закладка с пикселями точно принадлежит Пикселю. Теперь шкафчик с замком.',
+ 'Щёлк! Замок открылся. Внутри лежит книга «Тайна старого маяка».',
+ 'Пиксель вернул книгу и записался в очередь за следующей. Дело закрыто!'
+];
+var STATEMENTS=[
+ ['Кубик','Весь перерыв я строил башню из блоков в коридоре.','cubik'],
+ ['Ниндзя-Тень','Я тренировался в спортзале до самого звонка.','ninja'],
+ ['Пиксель, первый допрос','Я сразу пошёл в столовую и съел суп.','pixel'],
+ ['Пиксель, второй допрос','В столовой я съел котлету с гречкой.','pixel'],
+ ['Ниндзя-Тень','Звонок на четвёртый урок прозвенел, когда я шнуровал кроссовки.','ninja']
+];
+var CHOICES=[
+ 'Рассказать всему классу и отправить Пикселя к директору.',
+ 'Спокойно поговорить: выслушать Пикселя, объяснить, что книги берут у библиотекаря, и вместе вернуть книгу на полку.',
+ 'Тихо забрать книгу и ничего не говорить.'
+];
+var CHOICE_BAD=[
+ 'Если наказать при всех, Пиксель запомнит стыд, а не урок. Подумай ещё.',
+ '',
+ 'Молча уйти нельзя. Пикселю нужно понять, что так делать не стоит. Подумай ещё.'
+];
+
+/* ---------- Scene (find the differences) ---------- */
+var DIFFS=[
+ {id:'clock',x:150,y:42,r:20},
+ {id:'plant',x:52,y:68,r:20},
+ {id:'lamp',x:118,y:104,r:20},
+ {id:'book',x:237,y:43,r:16},
+ {id:'mark',x:173,y:114,r:16}
+];
+function scene(v,found){
+  var B=v==='B';
+  var s='<svg viewBox="0 0 300 200" role="img" aria-label="Читальный зал, картинка '+(B?'справа':'слева')+'" data-scene="'+v+'">';
+  s+='<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBEE"/><stop offset="1" stop-color="#BFD6DB"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A07E"/><stop offset="1" stop-color="#8F7658"/></linearGradient></defs><rect width="300" height="200" fill="url(#wl)"/><rect y="150" width="300" height="50" fill="url(#fl)"/><path d="M0 150h300" stroke="#6E533A" stroke-width="2"/><path d="M0 165h300M0 180h300" stroke="#7D603F" stroke-width=".8" opacity=".5"/><path d="M30 91L100 91L190 168L60 168z" fill="#FFF6C9" opacity=".28"/>';
+  /* window */
+  s+='<rect x="30" y="25" width="70" height="60" fill="#BFE3F5" stroke="#6B8790" stroke-width="3"/><path d="M65 25v60M30 55h70" stroke="#6B8790" stroke-width="2"/><rect x="26" y="85" width="78" height="6" fill="#8FA6AD"/><path d="M30 25h14q-6 30 0 60H30z" fill="#0F7B6C" opacity=".85"/><path d="M100 25H86q6 30 0 60h14z" fill="#0F7B6C" opacity=".85"/>';
+  if(!B){s+='<rect x="44" y="74" width="16" height="12" fill="#C4501F"/><ellipse cx="48" cy="66" rx="4" ry="9" fill="#3C9A5F"/><ellipse cx="56" cy="64" rx="4" ry="10" fill="#2F8450"/><ellipse cx="52" cy="62" rx="3.5" ry="9" fill="#4FB070"/>';}
+  /* clock */
+  s+='<circle cx="150" cy="42" r="15" fill="#FFFFFF" stroke="#26323A" stroke-width="3"/><path d="M150 42V31" stroke="#26323A" stroke-width="2" stroke-linecap="round"/><path d="M150 42H'+(B?'141':'159')+'" stroke="#26323A" stroke-width="2.5" stroke-linecap="round"/>';
+  /* shelf */
+  s+='<rect x="190" y="18" width="98" height="108" fill="#8A6A4A"/><rect x="195" y="24" width="88" height="96" fill="#6E533A"/><rect x="195" y="60" width="88" height="4" fill="#8A6A4A"/><rect x="195" y="98" width="88" height="4" fill="#8A6A4A"/>';
+  var r1=['#2D6A8F','#E3A72F',B?'#3C9A5F':'#C4501F','#4F8F5B','#7A5C9E'];
+  var r2=['#E3A72F','#2D6A8F','#4F8F5B','#C4501F','#7A5C9E'];
+  var h1=[30,34,32,28,33],h2=[28,32,30,34,29];
+  for(var i=0;i<5;i++){s+='<rect x="'+(197+i*17)+'" y="'+(60-h1[i])+'" width="14" height="'+h1[i]+'" fill="'+r1[i]+'"/>';s+='<rect x="'+(197+i*17)+'" y="'+(98-h2[i])+'" width="14" height="'+h2[i]+'" fill="'+r2[i]+'"/>';}
+  /* table */
+  s+='<ellipse cx="145" cy="168" rx="85" ry="6" fill="#000" opacity=".15"/><rect x="70" y="124" width="150" height="10" rx="2" fill="#9C7A55"/><rect x="78" y="134" width="6" height="32" fill="#7D603F"/><rect x="206" y="134" width="6" height="32" fill="#7D603F"/>';
+  s+='<rect x="146" y="116" width="40" height="8" fill="#2D6A8F"/><rect x="148" y="118" width="36" height="1.5" fill="#F8F9F6"/>';
+  if(B){s+='<rect x="168" y="108" width="10" height="12" fill="#E3A72F"/><rect x="170" y="110" width="3" height="3" fill="#26323A"/><rect x="174" y="110" width="3" height="3" fill="#26323A"/><rect x="170" y="114" width="3" height="3" fill="#26323A"/><rect x="174" y="114" width="3" height="3" fill="#26323A"/>';}
+  /* lamp */
+  s+='<rect x="108" y="116" width="20" height="8" rx="2" fill="#26323A"/><rect x="116.5" y="108" width="3" height="9" fill="#26323A"/><path d="M104 108l8-14h12l8 14z" fill="'+(B?'#4F86C6':'#F0BE55')+'"/>';
+  /* rug */
+  s+='<rect x="60" y="170" width="180" height="22" rx="4" fill="#C4501F" opacity=".85"/><rect x="70" y="176" width="160" height="4" fill="#F8F9F6" opacity=".7"/>';
+  /* found marks */
+  for(var k=0;k<found.length;k++){var d=DIFFS[found[k]];s+='<circle'+(found[k]===S.newMark?' class="mark-new"':'')+' cx="'+d.x+'" cy="'+d.y+'" r="'+(d.r-3)+'" fill="none" stroke="#1B7F45" stroke-width="3"/>';}
+  return s+'</svg>';
+}
+
+/* ---------- Notes ---------- */
+function notes(){
+  var n=['В деле три подозреваемых: Кубик, Ниндзя-Тень и Пиксель.',
+         'Книга «Тайна старого маяка» пропала после четвёртого урока.',
+         'Библиотекарь проверила полки: больше ни одна книга не пропала.'];
+  if(S.done[0])n.push('Пиксель путается в показаниях: суп или котлета?');
+  if(S.done[1])n.push('Записка Пикселя: «ЧИТАЛКА». Это читальный зал.');
+  if(S.done[2])n.push('В читальном зале найдено 5 отличий, среди них закладка с пикселями.');
+  return n;
+}
+
+/* ---------- Render ---------- */
+function header(){
+  var tabs='';
+  for(var i=0;i<5;i++){tabs+='<div class="tab'+(i===S.step?' on':'')+(S.done[i]?' ok':'')+'">'+(S.done[i]?'✓ ':'')+STEPS[i]+'</div>';}
+  return '<div class="top"><div class="brand">Халид и Хава<small>Дело №1</small></div><div class="row"><button class="snd" data-act="snd" aria-label="Звук">Звук: '+(SND?'вкл':'выкл')+'</button><div class="score" aria-label="Очки">Очки: '+total()+'</div></div></div><div class="tabs">'+tabs+'</div>';
+}
+
+function intro(){
+  var b=best();
+  return '<h1 class="sr">Халид и Хава. Дело о пропавшей книге</h1>'
+    +'<figure class="poster"><img src="'+IMG.poster+'" alt="Халид и Хава. Дело о пропавшей книге. Подозреваемые: Кубик, Ниндзя-Тень и Пиксель" width="1000" height="1000"></figure>'
+    +'<div class="card file">'
+    +'<span class="stamp" style="align-self:flex-start">Дело №1</span>'
+    +'<p class="story">В школьной библиотеке пропала книга «Тайна старого маяка». Она исчезла между четвёртым и пятым уроком. Библиотекарь проверила полки: больше ничего не пропало. Халид и Хава берутся за дело. Подозреваемых трое: Кубик, Ниндзя-Тень и Пиксель.</p>'
+    +'<p class="story">Впереди пять улик: показания, шифр, отличия, кодовый замок и последнее решение. За каждую можно получить до 20 очков. В конце тебя ждёт значок детектива.</p>'
+    +(b?'<p class="label">Лучший результат: '+b+' из 100</p>':'')
+    +'</div>'
+    +'<div class="card file"><h3>Выбери напарника</h3><p style="color:var(--muted)">Он будет подсказывать по-своему, а игра подберёт цвета под вас.</p>'
+    +'<div class="pick"><button class="pcard k" data-act="start" data-p="khalid"><img src="'+IMG.khalid+'" alt="Халид" width="640" height="640"><span>Любит логику и порядок. Подсказывает, как рассуждать.</span><span class="go">Играть с Халидом</span></button>'
+    +'<button class="pcard h" data-act="start" data-p="hava"><img src="'+IMG.hava+'" alt="Хава" width="640" height="640"><span>Замечает детали. Подсказывает, куда смотреть.</span><span class="go">Играть с Хавой</span></button></div></div>';
+}
+
+function task(){
+  var st=S.step,h='';
+  if(st===0){
+    h+='<h2>Улика 1. Кто путается в показаниях?</h2>';
+    h+='<div class="gallery">';
+    ['cubik','ninja','pixel'].forEach(function(k){h+='<img src="'+IMG[k]+'" alt="'+NAMES[k]+'" width="640" height="640">';});
+    h+='</div><p>Выбери две фразы, которые не сходятся между собой.</p><div class="lines">';
+    for(var i=0;i<STATEMENTS.length;i++){h+='<button class="line'+(S.sel.indexOf(i)>-1?' sel':'')+'" data-act="line" data-i="'+i+'"'+(S.done[0]?' disabled':'')+'>'+ava(STATEMENTS[i][2],48)+'<span class="txt"><em>'+STATEMENTS[i][0]+'</em>«'+STATEMENTS[i][1]+'»</span></button>';}
+    h+='</div>';
+    if(!S.done[0])h+='<div class="row"><button class="btn" data-act="check0"'+(S.sel.length===2?'':' disabled style="opacity:.5;cursor:not-allowed"')+'>Проверить</button></div>';
+  }
+  if(st===1){
+    h+='<h2>Улика 2. Шифр из записки</h2><p>Каждое число это номер буквы в алфавите. Расшифруй слово.</p><div class="nums">';
+    var src=S.done[1]?ANSWER:S.cipher.replace(/\s+/g,'').toUpperCase();
+    for(var i=0;i<CIPHER.length;i++)h+='<div class="numcell"><div class="num">'+CIPHER[i]+'</div><div class="slot" id="slot'+i+'">'+(src.charAt(i)||'')+'</div></div>';
+    h+='</div><div class="alpha" aria-label="Таблица букв">';
+    for(var j=0;j<ALPHA.length;j++)h+='<div><b>'+ALPHA[j]+'</b><i>'+(j+1)+'</i></div>';
+    h+='</div>';
+    if(!S.done[1])h+='<form class="row" data-form="c" autocomplete="off"><input type="text" id="cipher" maxlength="12" value="'+S.cipher.replace(/"/g,'&quot;')+'" aria-label="Слово из шифра" placeholder="Слово"><button class="btn" type="submit">Проверить</button></form>';
+    else h+='<p class="label">Ответ: '+ANSWER+'</p>';
+  }
+  if(st===2){
+    h+='<h2>Улика 3. Найди пять отличий</h2><p>Нажимай на правую картинку там, где она отличается от левой.</p>';
+    h+='<div class="scenes"><div class="scene"><div class="label" style="margin-bottom:4px">Как было</div>'+scene('A',S.found)+'</div><div class="scene right"><div class="label" style="margin-bottom:4px">Как стало</div>'+scene('B',S.found)+'</div></div>';
+    h+='<div class="dots" aria-label="Найдено '+S.found.length+' из 5">';
+    for(var d=0;d<5;d++)h+='<span class="dot'+(d<S.found.length?' on':'')+'"></span>';
+    h+='<span style="margin-left:6px;font-weight:800">Найдено '+S.found.length+' из 5</span></div>';
+  }
+  if(st===3){
+    h+='<h2>Улика 4. Замок на шкафчике</h2><p>Подбери четыре цифры. Подсказки к замку:</p><ul class="clues"><li><b>1-я</b>Сколько подозреваемых в деле?</li><li><b>2-я</b>Сколько отличий мы нашли в читальном зале?</li><li><b>3-я</b>После какого по счёту урока пропала книга?</li><li><b>4-я</b>Сколько других книг пропало?</li></ul>';
+    h+='<div class="lock">';
+    for(var c=0;c<4;c++)h+='<div class="dig"><button data-act="up" data-i="'+c+'" aria-label="Цифра '+(c+1)+' больше"'+(S.done[3]?' disabled':'')+'>▲</button><output class="'+(S.popDig===c?'pop':'')+'" aria-label="Цифра '+(c+1)+'">'+S.code[c]+'</output><button data-act="down" data-i="'+c+'" aria-label="Цифра '+(c+1)+' меньше"'+(S.done[3]?' disabled':'')+'>▼</button></div>';
+    h+='</div>';
+    if(!S.done[3])h+='<div class="row" style="justify-content:center"><button class="btn" data-act="check3">Открыть замок</button></div>';
+  }
+  if(st===4){
+    h+='<h2>Улика 5. Разговор с Пикселем</h2>'
+     +'<img class="portrait" src="'+IMG.pixel+'" alt="Пиксель" width="640" height="640" style="align-self:center">'
+     +'<div class="say">'+ava('pixel',56)+'<div class="bubble"><b>Пиксель</b>«Я хотел дочитать, а в очереди на эту книгу я был двадцатый. Я только хотел узнать, чем всё закончится. Простите.»</div></div>'
+     +'<p>Как поступить Халиду и Хаве?</p><div class="lines">';
+    for(var o=0;o<3;o++){var idx=S.order[o];h+='<button class="line plain'+(S.sel[0]===idx?' sel':'')+'" data-act="choice" data-i="'+idx+'"'+(S.done[4]?' disabled':'')+'>'+CHOICES[idx]+'</button>';}
+    h+='</div>';
+  }
+  return h;
+}
+
+
+var CAST_NAMES={khalid:'Халид',hava:'Хава',cubik:'Кубик',ninja:'Ниндзя-Тень',pixel:'Пиксель'};
+var CAST=[['khalid','hava'],['ninja','pixel'],['cubik','partner'],['khalid','hava','pixel'],['partner','ninja']];
+function cast(){
+  var ks=CAST[S.step]||[],h='<div class="cast">';
+  ks.forEach(function(k){if(k==='partner')k=S.partner;h+='<figure><img src="'+IMG[k]+'" alt="'+CAST_NAMES[k]+'" width="640" height="640" decoding="async"><figcaption>'+CAST_NAMES[k]+'</figcaption></figure>';});
+  return h+'</div>';
+}
+function allCast(){
+  var h='<div class="cast five">';
+  ['khalid','hava','cubik','ninja','pixel'].forEach(function(k){h+='<figure><img src="'+IMG[k]+'" alt="'+CAST_NAMES[k]+'" width="640" height="640" decoding="async"><figcaption>'+CAST_NAMES[k]+'</figcaption></figure>';});
+  return h+'</div>';
+}
+function play(){
+  var st=S.step,h=header();
+  h+='<div class="card file"><div class="say">'+ava(S.partner,64)+'<div class="bubble"><b>'+pn()+'</b>'+SAY[st][S.partner]+'</div></div>'+cast()+'<div class="task" style="display:flex;flex-direction:column;gap:14px">'+task()+'</div>';
+  if(S.msg)h+='<div class="msg '+S.msg.t+'" role="status">'+S.msg.x+'</div>';
+  if(!S.done[st]){
+    if(S.hintOpen[st])h+='<div class="hintbox"><b>Подсказка от '+pnGen()+':</b> '+HINTS[st][S.partner]+'</div>';
+    else h+='<div class="row"><button class="btn ghost" data-act="hint">Подсказка от '+pnGen()+' (−5 очков)</button></div>';
+  }else{
+    h+='<div class="row"><span class="label">Очки за улику: '+S.scores[st]+' из 20</span></div><div class="row"><button class="btn" data-act="next">'+(st<4?'Дальше: улика '+(st+2):'Закрыть дело')+'</button></div>';
+  }
+  h+='</div>';
+  var n=notes(),ns='';
+  for(var i=0;i<n.length;i++)ns+='<li>'+n[i]+'</li>';
+  h+='<details class="notes"'+(st===3?' open':'')+'><summary>Записная книжка</summary><ul>'+ns+'</ul></details>';
+  return h;
+}
+
+function badge(rank){
+  var col=rank===2?'#E3A72F':(rank===1?'#3FC1A9':'#7FB2D6');
+  var stars='';
+  for(var i=0;i<=rank;i++){var x=60+(i-rank/2)*22;stars+='<path transform="translate('+x+' 24)" d="M0-9l2.6 5.6 6.1.7-4.5 4.2 1.2 6L0 4.3l-5.4 3.2 1.2-6L-8.7-2.7l6.1-.7z" fill="#FFF3C4"/>';}
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="Значок детектива"><circle cx="60" cy="60" r="56" fill="#15232B"/><circle cx="60" cy="60" r="50" fill="'+col+'"/><circle cx="60" cy="60" r="43" fill="none" stroke="#15232B" stroke-width="2" stroke-dasharray="3 4"/>'+stars+'<circle cx="55" cy="66" r="15" fill="#E7F3F5" stroke="#15232B" stroke-width="4"/><path d="M66 77l16 16" stroke="#15232B" stroke-width="7" stroke-linecap="round"/><path d="M49 62a8 8 0 0 1 8-5" stroke="#15232B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+}
+function end(){
+  var t=total(),rank=t>=85?2:(t>=60?1:0);
+  var title=['Младший детектив','Детектив','Мастер-детектив'][rank];
+  var line=rank===2?'Почти без подсказок. Дело раскрыто на отлично!':(rank===1?'Хорошая работа. Дело раскрыто!':'Дело раскрыто! В следующий раз попробуй обойтись меньшим числом подсказок.');
+  var rows='';
+  for(var i=0;i<5;i++)rows+='<li>'+STEPS[i]+': '+S.scores[i]+' из 20</li>';
+  return '<div class="card file end"><span class="stamp">Дело закрыто</span>'
+    +'<div class="endtop"><img class="portrait" src="'+IMG[S.partner]+'" alt="'+pn()+'" width="640" height="640" style="width:min(220px,100%)">'
+    +'<div class="badge">'+badge(rank)+'<div><div class="label">Значок детектива</div><div class="big">'+title+'</div><p>'+t+' очков из 100. Напарник: '+pn()+'.</p></div></div></div>'
+    +'<p>'+line+'</p><ul style="margin:0;padding-left:18px">'+rows+'</ul>'
+    +allCast()+'<p>Книга «Тайна старого маяка» снова на полке, а Пиксель записался в очередь. Скоро новое дело: Халид и Хава уже получили первую записку.</p>'
+    +'<div class="row"><button class="btn" data-act="restart">Сыграть ещё раз</button></div></div>';
+}
+
+var lastKey='';
+function render(){
+  var key=S.screen+S.step;
+  document.documentElement.setAttribute('data-hero',S.partner||'');
+  app.className=key!==lastKey?'wrap enter':'wrap';lastKey=key;
+  app.innerHTML=S.screen==='intro'?intro():(S.screen==='end'?end():play());
+  S.newMark=-1;S.popDig=-1;
+  if(S.focusInput){var el=document.getElementById('cipher');if(el){el.focus();}S.focusInput=false;}
+}
+
+/* ---------- Sound and effects ---------- */
+var SND=true,AC=null;
+function tone(f,t,d,ty){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,n+t);g.gain.exponentialRampToValueAtTime(.15,n+t+.02);g.gain.exponentialRampToValueAtTime(.0001,n+t+d);o.connect(g);g.connect(AC.destination);o.start(n+t);o.stop(n+t+d+.05);}catch(e){}}
+function sfx(k){
+  if(!SND)return;
+  if(k==='ok'){tone(523,0,.15,'triangle');tone(659,.12,.15,'triangle');tone(784,.24,.25,'triangle');}
+  else if(k==='bad'){tone(196,0,.25,'square');}
+  else if(k==='tap'){tone(440,0,.06,'sine');}
+  else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,i*.14,.25,'triangle');});}
+}
+function burst(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var fx=document.createElement('div');fx.className='fx';
+  var cols=['#E8B63F','#F6D98A','#1F5C8E','#7FB2D6','#F29BB5','#6AB04C'],h='';
+  for(var i=0;i<28;i++){var a=Math.random()*Math.PI*2,r=80+Math.random()*180;
+    h+='<i style="left:'+(30+Math.random()*40)+'%;top:'+(250+Math.random()*80)+'px;background:'+cols[i%6]+';--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r-60)+'px;--rot:'+Math.round(Math.random()*540)+'deg"></i>';}
+  fx.innerHTML=h;document.body.appendChild(fx);
+  setTimeout(function(){fx.remove();},1500);
+}
+
+/* ---------- Logic ---------- */
+function finish(st){
+  S.done[st]=true;
+  S.scores[st]=Math.max(5,20-5*S.hints[st]-S.wrong[st]);
+  S.msg={t:'ok',x:OK[st]};
+  sfx('ok');burst();
+}
+function bad(st,text){S.wrong[st]++;S.msg={t:'bad',x:text};sfx('bad');}
+
+function act(a,d){
+  var st=S.step;
+  if(a==='start'){S=fresh(d.p);render();window.scrollTo(0,0);return;}
+  if(a==='restart'){S=fresh();render();window.scrollTo(0,0);return;}
+  if(a==='snd'){SND=!SND;render();return;}
+  if(a==='hint'){S.hintOpen[st]=true;S.hints[st]++;render();return;}
+  if(a==='next'){
+    if(st<4){S.step++;S.sel=[];S.msg=null;}
+    else{S.screen='end';saveBest(total());sfx('win');burst();}
+    render();window.scrollTo(0,0);return;
+  }
+  if(a==='line'){
+    var i=parseInt(d.i,10),p=S.sel.indexOf(i);
+    if(p>-1)S.sel.splice(p,1);else{S.sel.push(i);if(S.sel.length>2)S.sel.shift();}
+    S.msg=null;render();return;
+  }
+  if(a==='check0'){
+    var s=S.sel.slice().sort().join(',');
+    if(s==='2,3')finish(0);else bad(0,'Эти фразы не противоречат друг другу. Ищи, где один человек говорит о разном.');
+    render();return;
+  }
+  if(a==='up'||a==='down'){
+    var k=parseInt(d.i,10);S.code[k]=(S.code[k]+(a==='up'?1:9))%10;S.msg=null;S.popDig=k;sfx('tap');render();return;
+  }
+  if(a==='check3'){
+    var ok=0;for(var c=0;c<4;c++)if(S.code[c]===CODE[c])ok++;
+    if(ok===4)finish(3);else bad(3,'Замок не открылся. На своих местах стоят цифры: '+ok+' из 4.');
+    render();return;
+  }
+  if(a==='choice'){
+    var ch=parseInt(d.i,10);S.sel=[ch];
+    if(ch===1)finish(4);else bad(4,CHOICE_BAD[ch]);
+    render();return;
+  }
+}
+
+function spot(e,sv){
+  var r=sv.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*200;
+  var hit=-1;
+  for(var i=0;i<DIFFS.length;i++){var d=DIFFS[i];if(Math.hypot(x-d.x,y-d.y)<=d.r){hit=i;break;}}
+  if(hit>-1){
+    if(S.found.indexOf(hit)>-1)return;
+    S.found.push(hit);S.newMark=hit;if(S.found.length<5)sfx('ok');
+    if(S.found.length===5)finish(2);else S.msg={t:'ok',x:'Есть отличие! Осталось найти: '+(5-S.found.length)+'.'};
+  }else{bad(2,'Здесь картинки одинаковые. Попробуй в другом месте.');}
+  render();
+}
+
+document.addEventListener('click',function(e){
+  var sv=e.target.closest&&e.target.closest('svg[data-scene]');
+  if(sv&&S.screen==='play'&&S.step===2&&!S.done[2]){spot(e,sv);return;}
+  var b=e.target.closest&&e.target.closest('[data-act]');
+  if(!b||b.disabled)return;
+  act(b.getAttribute('data-act'),{i:b.getAttribute('data-i'),p:b.getAttribute('data-p')});
+});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='cipher'){S.cipher=e.target.value;var src=S.cipher.replace(/\s+/g,'').toUpperCase();for(var i=0;i<CIPHER.length;i++){var el=document.getElementById('slot'+i);if(el)el.textContent=src.charAt(i);}}});
+document.addEventListener('submit',function(e){
+  var f=e.target;if(!f.getAttribute||f.getAttribute('data-form')!=='c')return;
+  e.preventDefault();
+  var v=(document.getElementById('cipher').value||'').toUpperCase().replace(/Ё/g,'Е').replace(/\s+/g,'');
+  S.cipher=document.getElementById('cipher').value;
+  if(v===ANSWER)finish(1);else{bad(1,'Это не то слово. Проверь, правильно ли ты нашёл каждую букву по таблице.');S.focusInput=true;}
+  render();
+});
+
+render();
+})();
+</script>
+</body></html>
+</body></html>
